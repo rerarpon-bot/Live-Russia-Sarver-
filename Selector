@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Быстрый вход в Liverussia</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            background: #f5f5f5;
+        }
+        .server-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+        .ru-server { border-left-color: #4CAF50; }
+        .en-server { border-left-color: #2196F3; }
+        .server-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #FF9800;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .server-link:hover {
+            background: #F57C00;
+        }
+        .server-id {
+            background: #e0e0e0;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-family: monospace;
+            margin-right: 10px;
+        }
+        h1 { color: #333; text-align: center; }
+        h2 { color: #555; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        .instructions {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <h1>🚀 Быстрый вход в Liverussia</h1>
+    
+    <h2>🇷🇺 Русские серверы</h2>
+    
+    <div class="server-card ru-server">
+        <h3><span class="server-id">ID: 0</span> Москва</h3>
+        <p>Язык: Русский</p>
+        <a href="https://liverussia.online/app/join/0" class="server-link">
+            ▶ Войти на сервер
+        </a>
+    </div>
+    
+    <div class="server-card ru-server">
+        <h3><span class="server-id">ID: 1</span> Севастополь</h3>
+        <p>Язык: Русский</p>
+        <a href="https://liverussia.online/app/join/1" class="server-link">
+            ▶ Войти на сервер
+        </a>
+    </div>
+    
+    <h2>🇬🇧 Английские серверы</h2>
+    
+    <div class="server-card en-server">
+        <h3><span class="server-id">ID: 2</span> Continental</h3>
+        <p>Язык: Английский</p>
+        <a href="https://liverussia.online/app/join/2" class="server-link">
+            ▶ Enter server
+        </a>
+    </div>
+    
+    <div class="server-card en-server">
+        <h3><span class="server-id">ID: 3</span> Babylon</h3>
+        <p>Язык: Английский</p>
+        <a href="https://liverussia.online/app/join/3" class="server-link">
+            ▶ Enter server
+        </a>
+    </div>
+    
+    <script>
+        // Автоматическое определение мобильного устройства
+        if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+            document.querySelector('.instructions').innerHTML += 
+                '<p><strong>📱 Обнаружено мобильное устройство:</strong> Ссылки работают!</p>';
+        }
+        
+        // Сохранение в избранное
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.server-link');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const serverName = this.parentElement.querySelector('h3').textContent;
+                    console.log('Переход на сервер: ' + serverName);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
